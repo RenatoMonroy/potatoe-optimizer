@@ -41,7 +41,7 @@ local userFacingExtraCVars = { "nameplateMaxDistance", "RenderScale" }
 local neverBackup = {
 	-- Left raised, a loading screen renders uncapped. See Core\Constants.lua.
 	maxFPSLoading = true,
-	-- No longer managed by Hyperframe (HDR Tuner owns it); restoring it could clobber HDR Tuner.
+	-- No longer managed by PotatoeOptimizer (HDR Tuner owns it); restoring it could clobber HDR Tuner.
 	RenderFormat = true,
 }
 
@@ -98,22 +98,22 @@ end
 -------------------------------------------------------------------------------
 
 function Backup:CreateBaseline()
-	HF_BACKUP = HF_BACKUP or {}
-	HF_BACKUP.Baseline = {}
-	local baseline = HF_BACKUP.Baseline
+	POTATOEOPT_BACKUP = POTATOEOPT_BACKUP or {}
+	POTATOEOPT_BACKUP.Baseline = {}
+	local baseline = POTATOEOPT_BACKUP.Baseline
 
 	for _, cvar in ipairs(Backup:BuildManagedCVarList()) do
 		local current = CVars:Get(cvar)
 		baseline[cvar] = current
 	end
 
-	HF_BACKUP.LastBackupDate = tostring(date("%m/%d/%y"))
+	POTATOEOPT_BACKUP.LastBackupDate = tostring(date("%m/%d/%y"))
 	ReloadUI()
 end
 
 function Backup:Backfill()
-	if not HF_BACKUP or not HF_BACKUP.Baseline then return end
-	local baseline = HF_BACKUP.Baseline
+	if not POTATOEOPT_BACKUP or not POTATOEOPT_BACKUP.Baseline then return end
+	local baseline = POTATOEOPT_BACKUP.Baseline
 
 	-- Drops anything an older version captured before it was excluded.
 	for cvar in pairs(neverBackup) do
@@ -143,7 +143,7 @@ end
 --   that same click, immediately before the reload.
 -------------------------------------------------------------------------------
 
-StaticPopupDialogs["HYPERFRAME_RELOAD_PROMPT"] = {
+StaticPopupDialogs["POTATOEOPT_RELOAD_PROMPT"] = {
 	text = "The addon has been uninstalled.\n\n" .. ns.g .. "Reload your UI to finish.",
 	button1 = "Reload",
 	OnAccept = function()
@@ -160,11 +160,11 @@ StaticPopupDialogs["HYPERFRAME_RELOAD_PROMPT"] = {
 }
 
 -------------------------------------------------------------------------------
--- Restore Defaults (/hf defaults)
+-- Restore Defaults (/popt defaults)
 -------------------------------------------------------------------------------
 
-StaticPopupDialogs["HYPERFRAME_DEFAULTS_CONFIRM"] = {
-	text = "Are you sure you want to restore Hyperframe defaults?\n\n" .. ns.r .. "Restoring defaults will reset all settings, disable the addon, but will not overwrite your existing backup when re-enabled.",
+StaticPopupDialogs["POTATOEOPT_DEFAULTS_CONFIRM"] = {
+	text = "Are you sure you want to restore PotatoeOptimizer defaults?\n\n" .. ns.r .. "Restoring defaults will reset all settings, disable the addon, but will not overwrite your existing backup when re-enabled.",
 	button1 = "Yes",
 	button2 = "No",
 	OnAccept = function()
@@ -194,12 +194,12 @@ function Backup:ResetDefaults()
 	end
 
 	ns.pendingReloadFinalize = function()
-		HF_SETTINGS = nil
+		POTATOEOPT_SETTINGS = nil
 		C_AddOns.DisableAddOn(ns.AddonFileName)
 	end
 
 	CVars:ApplyBatchedRaw(cvarList, function()
-		StaticPopup_Show("HYPERFRAME_RELOAD_PROMPT")
+		StaticPopup_Show("POTATOEOPT_RELOAD_PROMPT")
 	end)
 end
 
@@ -213,7 +213,7 @@ function Backup:RestoreSettings()
 	ns.reset = true
 
 	-- No backup to restore: fall back to the defaults flow.
-	if not HF_BACKUP or not HF_BACKUP.Baseline or next(HF_BACKUP.Baseline) == nil then
+	if not POTATOEOPT_BACKUP or not POTATOEOPT_BACKUP.Baseline or next(POTATOEOPT_BACKUP.Baseline) == nil then
 		Backup:ResetDefaults()
 		return
 	end
@@ -223,7 +223,7 @@ function Backup:RestoreSettings()
 
 	-- Restores the backup, keeps the action-bar layout, then forces safe graphics defaults.
 	local cvarList = {}
-	for name, value in pairs(HF_BACKUP.Baseline) do
+	for name, value in pairs(POTATOEOPT_BACKUP.Baseline) do
 		-- Older baselines still carry the addon's own value for these; skip them.
 		if not neverBackup[name] then
 			cvarList[#cvarList + 1] = { name, value }
@@ -249,8 +249,8 @@ function Backup:RestoreSettings()
 	end
 
 	ns.pendingReloadFinalize = function()
-		HF_SETTINGS = nil
-		HF_BACKUP = nil
+		POTATOEOPT_SETTINGS = nil
+		POTATOEOPT_BACKUP = nil
 		C_AddOns.DisableAddOn(ns.AddonFileName)
 	end
 
@@ -264,7 +264,7 @@ function Backup:RestoreSettings()
 					ns.pendingReloadFinalize = nil
 				end
 			end,
-			"Hyperframe Uninstall"
+			"PotatoeOptimizer Uninstall"
 		)
 	end)
 end

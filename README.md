@@ -39,4 +39,4 @@ Para ejecutarlo localmente, copia el contenido de `src/` dentro de una carpeta l
 
 El flujo de publicaciones genera `PotatoeOptimizer.zip` con el contenido de `src/` al subir una etiqueta `v*`.
 
-PotatoeOptimizer se distribuye bajo la licencia MIT y es un fork del addon Hyperframe
+PotatoeOptimizer se distribuye bajo la licencia MIT y es un fork del addon original

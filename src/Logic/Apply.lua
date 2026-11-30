@@ -12,11 +12,11 @@ function Apply:ShouldApply(entry)
 	if entry.scope == "global" then
 		return true
 	elseif entry.scope == "content" then
-		return entry.contentVar == HF_SETTINGS.lastAppliedContentType
+		return entry.contentVar == POTATOEOPT_SETTINGS.lastAppliedContentType
 	elseif entry.scope == "custom" then
-		return HF_SETTINGS.preset == 9
+		return POTATOEOPT_SETTINGS.preset == 9
 	elseif entry.scope == "custom2" then
-		return HF_SETTINGS.preset == 10
+		return POTATOEOPT_SETTINGS.preset == 10
 	end
 	return false
 end
@@ -42,17 +42,17 @@ end
 
 -- The active content type's currently-applied render scale.
 local function GetActiveRenderScale()
-	local activeType = HF_SETTINGS.lastAppliedContentType
+	local activeType = POTATOEOPT_SETTINGS.lastAppliedContentType
 	if not activeType then return nil end
-	return tonumber(HF_SETTINGS[activeType .. "_RenderScale"])
+	return tonumber(POTATOEOPT_SETTINGS[activeType .. "_RenderScale"])
 end
 
 -- The ResampleAlwaysSharpen value the given render scale calls for.
 local function DesiredResampleAlwaysSharpen(scaleValue)
-	if HF_SETTINGS.Graphics_ResampleSharpenAutoDisable and scaleValue and scaleValue > 1 then
+	if POTATOEOPT_SETTINGS.Graphics_ResampleSharpenAutoDisable and scaleValue and scaleValue > 1 then
 		return false
 	end
-	return HF_SETTINGS.Graphics_ResampleAlwaysSharpen
+	return POTATOEOPT_SETTINGS.Graphics_ResampleAlwaysSharpen
 end
 
 -- See Notes.md: apply-resample-always-sharpen
@@ -67,7 +67,7 @@ end
 
 -- See Notes.md: dynamic-render-scale-adaptive-exclusion
 function Apply:UncheckExclusive(key)
-	if HF_SETTINGS[key] == true then
+	if POTATOEOPT_SETTINGS[key] == true then
 		Registry:SetWidgetValue(key, false)
 	end
 end
@@ -99,7 +99,7 @@ local function MirrorAcrossContentTypes(suffix, value)
 	mirroringNameplates = true
 	for _, ct in ipairs(ns.Data.contentTypes) do
 		local key = ct.variable .. "_" .. suffix
-		if Registry:Get(key) and HF_SETTINGS[key] ~= value then
+		if Registry:Get(key) and POTATOEOPT_SETTINGS[key] ~= value then
 			Registry:SetWidgetValue(key, value)
 		end
 	end
@@ -108,11 +108,11 @@ end
 
 -- See Notes.md: nameplate-defer-global
 local function NameplatesDeferred()
-	return HF_SETTINGS.Combat_nameplateShowAllDisable == true
+	return POTATOEOPT_SETTINGS.Combat_nameplateShowAllDisable == true
 end
 
 local function ApplyNameplateShowAllForActiveType()
-	local activeType = HF_SETTINGS.lastAppliedContentType
+	local activeType = POTATOEOPT_SETTINGS.lastAppliedContentType
 	if not activeType then return end
 
 	if NameplatesDeferred() then
@@ -122,7 +122,7 @@ local function ApplyNameplateShowAllForActiveType()
 		return
 	end
 
-	local value = HF_SETTINGS[activeType .. "_nameplateShowAll"]
+	local value = POTATOEOPT_SETTINGS[activeType .. "_nameplateShowAll"]
 	if value ~= nil then
 		if ns.debug then
 			ns:Print("nameplateShowAll: applying " .. tostring(value) .. " for " .. tostring(activeType)
@@ -133,15 +133,15 @@ local function ApplyNameplateShowAllForActiveType()
 end
 
 local function ApplyNameplateMaxDistanceForActiveType()
-	local activeType = HF_SETTINGS.lastAppliedContentType
+	local activeType = POTATOEOPT_SETTINGS.lastAppliedContentType
 	if not activeType then return end
 
 	if NameplatesDeferred() then return end
 
 	local enabledKey = activeType .. "_nameplateMaxDistance_CheckBox"
-	if HF_SETTINGS[enabledKey] ~= true then return end -- user opted out
+	if POTATOEOPT_SETTINGS[enabledKey] ~= true then return end -- user opted out
 
-	local value = HF_SETTINGS[activeType .. "_nameplateMaxDistance"]
+	local value = POTATOEOPT_SETTINGS[activeType .. "_nameplateMaxDistance"]
 	if value ~= nil then
 		CVars:Set("nameplateMaxDistance", value)
 	end
@@ -172,7 +172,7 @@ Apply.SpecialHandlers = {
 
 	NameplateShowAllDisable = function(entry, value)
 		if value == false then
-			-- Hyperframe takes the settings back over.
+			-- PotatoeOptimizer takes the settings back over.
 			ApplyNameplateShowAllForActiveType()
 			ApplyNameplateMaxDistanceForActiveType()
 		end
@@ -188,7 +188,7 @@ Apply.SpecialHandlers = {
 	NameplateMaxDistance = function(entry, value)
 		if Apply:ShouldApply(entry) and not NameplatesDeferred() then
 			local enabledKey = entry.contentVar .. "_nameplateMaxDistance_CheckBox"
-			if HF_SETTINGS[enabledKey] == true then
+			if POTATOEOPT_SETTINGS[enabledKey] == true then
 				CVars:Set("nameplateMaxDistance", value)
 			end
 		end
@@ -220,7 +220,7 @@ Apply.SpecialHandlers = {
 	LowerViewDistance = function(entry, value)
 		if value == false then
 			-- Restore the full preset (or custom override) view distances.
-			local farclip, horizonClip, horizonStart = Apply:GetActiveViewDistances(HF_SETTINGS.lastAppliedContentType, HF_SETTINGS.preset)
+			local farclip, horizonClip, horizonStart = Apply:GetActiveViewDistances(POTATOEOPT_SETTINGS.lastAppliedContentType, POTATOEOPT_SETTINGS.preset)
 			if horizonClip then
 				CVars:Set("farclip", farclip)
 				CVars:Set("horizonClip", horizonClip)
@@ -240,7 +240,7 @@ Apply.SpecialHandlers = {
 	end,
 
 	RenderScale = function(entry, value)
-		if HF_SETTINGS.Experimental_DynamicRenderScale then return end
+		if POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale then return end
 		if Apply:ShouldApply(entry) then
 			Apply:ApplyRenderScale(value)
 		end
@@ -290,19 +290,19 @@ Apply.SpecialHandlers = {
 	-- Re-applies the preset so the density is lowered, or restored to the preset's own value.
 	ReduceGroundEffectDensity = function(entry, value)
 		if Apply:ShouldApply(entry) then
-			Apply:ApplyPreset(HF_SETTINGS.preset, true)
+			Apply:ApplyPreset(POTATOEOPT_SETTINGS.preset, true)
 		end
 	end,
 
 	-- See Notes.md: use-custom-view-distances-toggle
 	UseCustomViewDistances = function(entry, value)
 		if Apply:ShouldApply(entry) then
-			Apply:ApplyPreset(HF_SETTINGS.preset, true)
+			Apply:ApplyPreset(POTATOEOPT_SETTINGS.preset, true)
 		end
 	end,
 
 	CustomViewDistance = function(entry, value)
-		if Apply:ShouldApply(entry) and HF_SETTINGS[entry.contentVar .. "_CustomViewDistance_CheckBox"] then
+		if Apply:ShouldApply(entry) and POTATOEOPT_SETTINGS[entry.contentVar .. "_CustomViewDistance_CheckBox"] then
 			CVars:Set("farclip", value)
 			CVars:Set("horizonClip", value - 250)
 			CVars:Set("horizonStart", ns:Round(value / 3))
@@ -359,7 +359,7 @@ function Apply:EnforceGlobalSettings(onComplete)
 	local list = {}
 
 	for _, entry in ipairs(Registry:GetGlobalCVarEntries()) do
-		local value = HF_SETTINGS[entry.key]
+		local value = POTATOEOPT_SETTINGS[entry.key]
 		if value ~= nil and not entry.special then
 			list[#list + 1] = { entry.cvar, value }
 		end
@@ -394,7 +394,7 @@ end
 -- Mirrors what the ticker would do with the entry, without doing it.
 local function ContentEntryNeedsApply(entry, value)
 	if entry.special == "RenderScale" then
-		if HF_SETTINGS.Experimental_DynamicRenderScale then return false end
+		if POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale then return false end
 		local scale = tonumber(value)
 		if not scale then return false end
 		if NeedsWrite("RenderScale", scale) then return true end
@@ -409,7 +409,7 @@ local function ContentEntryNeedsApply(entry, value)
 		return NeedsWrite("nameplateShowAll", value)
 	elseif entry.special == "NameplateMaxDistance" then
 		if NameplatesDeferred() then return false end
-		if HF_SETTINGS[entry.contentVar .. "_nameplateMaxDistance_CheckBox"] ~= true then return false end
+		if POTATOEOPT_SETTINGS[entry.contentVar .. "_nameplateMaxDistance_CheckBox"] ~= true then return false end
 		return NeedsWrite("nameplateMaxDistance", value)
 	elseif entry.special == "RaidOptionDisplayPets" then
 		return NeedsWrite("raidOptionDisplayPets", value)
@@ -435,7 +435,7 @@ function Apply:ApplyContentSettings(contentVar, onComplete)
 
 	local queue = {}
 	for _, entry in ipairs(Registry:GetContentEntries(contentVar)) do
-		local value = HF_SETTINGS[entry.key]
+		local value = POTATOEOPT_SETTINGS[entry.key]
 		if value ~= nil and ContentEntryNeedsApply(entry, value) then
 			queue[#queue + 1] = { entry = entry, value = value }
 		end
@@ -526,8 +526,8 @@ function Apply:ApplyNeighborhoodPreloadStreaming(contentVar)
 	if contentVar == "Neighborhood" then
 		CVars:ApplyMap(NEIGHBORHOOD_PRELOAD_STREAMING)
 	else
-		CVars:Set("preloadStreamingDistObject", HF_SETTINGS.Load_preloadStreamingDistObject)
-		CVars:Set("preloadStreamingDistTerrain", HF_SETTINGS.Load_preloadStreamingDistTerrain)
+		CVars:Set("preloadStreamingDistObject", POTATOEOPT_SETTINGS.Load_preloadStreamingDistObject)
+		CVars:Set("preloadStreamingDistTerrain", POTATOEOPT_SETTINGS.Load_preloadStreamingDistTerrain)
 	end
 end
 
@@ -544,10 +544,10 @@ local customKeys = {
 local function BuildCustomSettings(prefix)
 	local settings = {}
 	for _, k in ipairs(customKeys) do
-		settings[k] = HF_SETTINGS[prefix .. k]
+		settings[k] = POTATOEOPT_SETTINGS[prefix .. k]
 	end
-	settings.entityLodOffset = HF_SETTINGS[prefix .. "entityLodDist"]
-	settings.groundEffectFade = HF_SETTINGS[prefix .. "groundEffectDist"]
+	settings.entityLodOffset = POTATOEOPT_SETTINGS[prefix .. "entityLodDist"]
+	settings.groundEffectFade = POTATOEOPT_SETTINGS[prefix .. "groundEffectDist"]
 	return settings
 end
 
@@ -557,13 +557,13 @@ function Apply:GetPresetSettingsTable(preset)
 		return ns.Data.presets[preset]
 	elseif preset == 9 then
 		local settings = BuildCustomSettings("Custom_")
-		settings.farclip = HF_SETTINGS["Custom_farclip"]
-		settings.horizonStart = HF_SETTINGS["Custom_horizonStart"]
+		settings.farclip = POTATOEOPT_SETTINGS["Custom_farclip"]
+		settings.horizonStart = POTATOEOPT_SETTINGS["Custom_horizonStart"]
 		return settings
 	elseif preset == 10 then
 		local settings = BuildCustomSettings("Custom2_")
-		settings.farclip = HF_SETTINGS["Custom2_farclip"]
-		settings.horizonStart = HF_SETTINGS["Custom2_horizonStart"]
+		settings.farclip = POTATOEOPT_SETTINGS["Custom2_farclip"]
+		settings.horizonStart = POTATOEOPT_SETTINGS["Custom2_horizonStart"]
 		return settings
 	end
 	return nil
@@ -596,11 +596,11 @@ function Apply:ApplyPreset(preset, force)
 	preset = tonumber(preset)
 	if not (preset and ns.Data.presetNames[preset]) then return end
 
-	if HF_SETTINGS.preset == preset and not force then
+	if POTATOEOPT_SETTINGS.preset == preset and not force then
 		return
 	end
 
-	HF_SETTINGS.preset = preset
+	POTATOEOPT_SETTINGS.preset = preset
 
 	if ns.Data.presets[preset] then
 		CVars:ApplyMap(ns.Data.presets[preset])
@@ -610,10 +610,10 @@ function Apply:ApplyPreset(preset, force)
 		CVars:ApplyMap(BuildCustomSettings("Custom2_"))
 	end
 
-	local contentVar = HF_SETTINGS.lastAppliedContentType
+	local contentVar = POTATOEOPT_SETTINGS.lastAppliedContentType
 
 	-- Reduce Ground Effect Density: keeps the preset's grass distance but thins it to the minimum and removes the fade.
-	if contentVar and HF_SETTINGS[contentVar .. "_ReduceGroundEffectDensity"] then
+	if contentVar and POTATOEOPT_SETTINGS[contentVar .. "_ReduceGroundEffectDensity"] then
 		CVars:Set("groundEffectDensity", MIN_GROUND_EFFECT_DENSITY)
 		CVars:Set("groundEffectFade", 0)
 	end
@@ -635,23 +635,23 @@ function Apply:GetPresetViewDistances(preset)
 	if vd then
 		return vd.farclip, vd.horizonClip, vd.horizonStart
 	elseif preset == 9 then
-		return HF_SETTINGS["Custom_farclip"],
-			(HF_SETTINGS["Custom_farclip"] or 1250) - 250,
-			HF_SETTINGS["Custom_horizonStart"]
+		return POTATOEOPT_SETTINGS["Custom_farclip"],
+			(POTATOEOPT_SETTINGS["Custom_farclip"] or 1250) - 250,
+			POTATOEOPT_SETTINGS["Custom_horizonStart"]
 	elseif preset == 10 then
-		return HF_SETTINGS["Custom2_farclip"],
-			(HF_SETTINGS["Custom2_farclip"] or 1750) - 250,
-			HF_SETTINGS["Custom2_horizonStart"]
+		return POTATOEOPT_SETTINGS["Custom2_farclip"],
+			(POTATOEOPT_SETTINGS["Custom2_farclip"] or 1750) - 250,
+			POTATOEOPT_SETTINGS["Custom2_horizonStart"]
 	end
 	return nil
 end
 
 -- The content type's own Use Custom View Distances override, or nil when unset.
 function Apply:GetCustomViewDistances(contentVar)
-	if not (contentVar and HF_SETTINGS[contentVar .. "_CustomViewDistance_CheckBox"]) then
+	if not (contentVar and POTATOEOPT_SETTINGS[contentVar .. "_CustomViewDistance_CheckBox"]) then
 		return nil
 	end
-	local farclip = HF_SETTINGS[contentVar .. "_CustomViewDistance"]
+	local farclip = POTATOEOPT_SETTINGS[contentVar .. "_CustomViewDistance"]
 	if not farclip then return nil end
 	return farclip, farclip - 250, ns:Round(farclip / 3)
 end
@@ -676,7 +676,7 @@ function Apply:ReapplyCVars(cvarNames)
 	for _, cvar in ipairs(cvarNames) do
 		local entry = Registry:FindActiveEntryForCVar(cvar)
 		if entry then
-			local value = HF_SETTINGS[entry.key]
+			local value = POTATOEOPT_SETTINGS[entry.key]
 			if value ~= nil then
 				if entry.special == "RenderScale" then
 					Apply:ApplyRenderScale(value)
@@ -760,7 +760,7 @@ local function AdoptExternalValue(cvar, raw)
 	if not entry or entry.special then return end
 
 	local value = ToEntryValue(entry, raw)
-	if value == nil or value == HF_SETTINGS[entry.key] then return end
+	if value == nil or value == POTATOEOPT_SETTINGS[entry.key] then return end
 
 	if ns.debug then
 		ns:Print("External change: " .. tostring(cvar) .. " = " .. tostring(raw) .. " -> " .. entry.key)
@@ -819,19 +819,19 @@ local function CopyContentSettings(sourceVar, targetVar)
 		local suffix = entry.key:sub(#prefix + 1)
 		local targetKey = targetVar .. "_" .. suffix
 		if Registry:Get(targetKey) then
-			Registry:SetWidgetValue(targetKey, HF_SETTINGS[entry.key])
+			Registry:SetWidgetValue(targetKey, POTATOEOPT_SETTINGS[entry.key])
 		end
 	end
 
 	-- Also copy the composite nameplate checkbox and the graphics preset.
 	local cbKey = sourceVar .. "_nameplateMaxDistance_CheckBox"
-	if HF_SETTINGS[cbKey] ~= nil and Registry:Get(targetVar .. "_nameplateMaxDistance_CheckBox") then
-		Registry:SetWidgetValue(targetVar .. "_nameplateMaxDistance_CheckBox", HF_SETTINGS[cbKey])
+	if POTATOEOPT_SETTINGS[cbKey] ~= nil and Registry:Get(targetVar .. "_nameplateMaxDistance_CheckBox") then
+		Registry:SetWidgetValue(targetVar .. "_nameplateMaxDistance_CheckBox", POTATOEOPT_SETTINGS[cbKey])
 	end
 
 	local presetKey = "GraphicsPresets_" .. sourceVar
-	if HF_SETTINGS[presetKey] ~= nil then
-		Registry:SetWidgetValue("GraphicsPresets_" .. targetVar, HF_SETTINGS[presetKey])
+	if POTATOEOPT_SETTINGS[presetKey] ~= nil then
+		Registry:SetWidgetValue("GraphicsPresets_" .. targetVar, POTATOEOPT_SETTINGS[presetKey])
 	end
 end
 
@@ -922,7 +922,7 @@ function Apply:MirrorToAllContentTypes(entry, value)
 		if ct.variable ~= entry.contentVar and ns.Data:IsContentTypeAvailable(ct) then
 			local targetKey = isPreset and ("GraphicsPresets_" .. ct.variable)
 				or (ct.variable .. "_" .. suffix)
-			if Registry:Get(targetKey) and HF_SETTINGS[targetKey] ~= value then
+			if Registry:Get(targetKey) and POTATOEOPT_SETTINGS[targetKey] ~= value then
 				Registry:SetWidgetValue(targetKey, value)
 				count = count + 1
 			end

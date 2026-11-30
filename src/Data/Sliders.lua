@@ -7,7 +7,7 @@ local ADDON, ns = ...
 --   decimals : true when the value uses two decimal places
 -------------------------------------------------------------------------------
 
--- Hyperframe - Addon Settings
+-- PotatoeOptimizer - Addon Settings
 ns.Data.addonSettingsSliders = {}
 
 -- Content Settings - <Type> - Graphics Settings

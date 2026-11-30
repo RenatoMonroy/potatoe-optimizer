@@ -108,7 +108,7 @@ function ns.UI:ApplyMaxFPSSliderPatch()
 end
 
 -------------------------------------------------------------------------------
--- Blizzard Settings Hyperframe Reacts to or Overrides — See Notes.md: modified-settings-schema
+-- Blizzard Settings PotatoeOptimizer Reacts to or Overrides — See Notes.md: modified-settings-schema
 -------------------------------------------------------------------------------
 
 -- See Notes.md: target-fps-row-lookup
@@ -121,52 +121,52 @@ local TARGET_FPS_ENTRY = {
 	variable = TARGET_FPS_VARIABLE,
 	altVariables = TARGET_FPS_ALTERNATES,
 	rowName = TARGET_FPS_ROW_NAME,
-	note = ("Hyperframe keeps this enabled at %d FPS so Variable Rate Shading, Dynamic Render Scale, and loading screen performance have a frame rate target to work against."):format(ns.targetFPSDefault),
+	note = ("PotatoeOptimizer keeps this enabled at %d FPS so Variable Rate Shading, Dynamic Render Scale, and loading screen performance have a frame rate target to work against."):format(ns.targetFPSDefault),
 	disable = true,
 }
 
 local MODIFIED_SETTINGS = {
 	-- See Notes.md: modified-settings-fps-slider-entry
 	{ variable = FPS_SLIDER_VARIABLE,
-		note = "Hyperframe raises this slider's cap from 200 to 1000 FPS." },
+		note = "PotatoeOptimizer raises this slider's cap from 200 to 1000 FPS." },
 
 	-- These six (five on Forever) are watched live: Logic\Events.lua's CVAR_UPDATE handler re-applies on change.
 	{ variable = "graphicsShadowQuality",     frameKey = "ShadowQuality",
-		note = "Re-applies Hyperframe's Soft Shadows, Shadow Blend Cascades, Shadow Texture Size, and Shadow Cascades settings." },
+		note = "Re-applies PotatoeOptimizer's Soft Shadows, Shadow Blend Cascades, Shadow Texture Size, and Shadow Cascades settings." },
 	{ variable = "graphicsParticleDensity",   frameKey = "ParticleDensity",
-		note = "Re-applies Hyperframe's Weather Density and Multi-Texture Particle Density settings." },
+		note = "Re-applies PotatoeOptimizer's Weather Density and Multi-Texture Particle Density settings." },
 	{ variable = "graphicsLiquidDetail",      frameKey = "LiquidDetail",
-		note = "Re-applies Hyperframe's Ripple Detail setting." },
+		note = "Re-applies PotatoeOptimizer's Ripple Detail setting." },
 	{ variable = "graphicsTextureResolution", frameKey = "TextureResolution",
-		note = "Re-applies Hyperframe's Component Texture Level setting." },
+		note = "Re-applies PotatoeOptimizer's Component Texture Level setting." },
 	{ variable = "graphicsComputeEffects",    frameKey = "ComputeEffects",
-		note = "Re-applies Hyperframe's Clustered Shading setting." },
+		note = "Re-applies PotatoeOptimizer's Clustered Shading setting." },
 
 	-- See Notes.md: modified-settings-lod-aggregates
 	{ variable = "graphicsViewDistance",      frameKey = "ViewDistance",
-		note = "Hyperframe manages this setting under Content Settings.", disable = true },
+		note = "PotatoeOptimizer manages this setting under Content Settings.", disable = true },
 	{ variable = "graphicsEnvironmentDetail", frameKey = "EnvironmentDetail",
-		note = "Hyperframe manages this setting under Content Settings.", disable = true },
+		note = "PotatoeOptimizer manages this setting under Content Settings.", disable = true },
 	{ variable = "graphicsGroundClutter",     frameKey = "GroundClutter",
-		note = "Hyperframe manages this setting under Content Settings.", disable = true },
+		note = "PotatoeOptimizer manages this setting under Content Settings.", disable = true },
 
 	-- Per-content Spell Density dropdown owns this CVar now.
 	{ variable = "graphicsSpellDensity",      frameKey = "SpellDensity",
-		note = "Hyperframe manages this setting under Content Settings.", disable = true },
+		note = "PotatoeOptimizer manages this setting under Content Settings.", disable = true },
 
 	-- See Notes.md: render-scale-row
 	{ variable = "PROXY_RESOLUTION_RENDER_SCALE", tooltipFrameKey = "Tooltip",
-		note = "Hyperframe manages this setting under Content Settings.", disable = true },
+		note = "PotatoeOptimizer manages this setting under Content Settings.", disable = true },
 
 	-- See Notes.md: resample-quality-row
 	{ variable = "ResampleQuality", tooltipFrameKey = "Tooltip",
-		note = "Hyperframe automatically manages this setting when Render Scale changes.", disable = true },
+		note = "PotatoeOptimizer automatically manages this setting when Render Scale changes.", disable = true },
 }
 
 -- Forever hides the Sunshafts option, so Depth Effects has nothing to re-apply there.
 if not ns.isForever then
 	table.insert(MODIFIED_SETTINGS, 7, { variable = "graphicsDepthEffects", frameKey = "DepthEffects",
-		note = "Re-applies Hyperframe's Sunshafts setting." })
+		note = "Re-applies PotatoeOptimizer's Sunshafts setting." })
 end
 
 -- See Notes.md: target-fps-conditional-registration
@@ -182,7 +182,7 @@ local function EntryExtraLine(entry)
 		lines = lines and (lines .. "\n" .. line) or line
 	end
 	if entry.disable and not entry.note then
-		lines = ns.r .. "This setting is locked because Hyperframe manages it." .. "|r"
+		lines = ns.r .. "This setting is locked because PotatoeOptimizer manages it." .. "|r"
 	end
 	return lines
 end
@@ -261,7 +261,7 @@ end
 local function TagLabelOnly(control, note)
 	if type(control) ~= "table" then return end
 	local label = control.Text
-	if type(label) ~= "table" or control.hfLabelOverlay then return end
+	if type(label) ~= "table" or control.poptLabelOverlay then return end
 
 	local overlay = CreateFrame("Frame", nil, control)
 	local interactive = control.Control or control.SliderWithSteppers
@@ -292,7 +292,7 @@ local function TagLabelOnly(control, note)
 	overlay:SetScript("OnLeave", function()
 		SettingsTooltip:Hide()
 	end)
-	control.hfLabelOverlay = overlay
+	control.poptLabelOverlay = overlay
 end
 
 -- See Notes.md: reenable-on-hide
@@ -354,7 +354,7 @@ local COMPOSITE_CONTAINER_KEY = "BaseQualityControls"
 
 -- See Notes.md: raid-tab-key
 local RAID_TAB_KEY = "RaidTab"
-local RAID_TAB_NOTE = "This tab is disabled by Hyperframe. Manage raid and battleground graphics settings under Hyperframe's Content Types instead."
+local RAID_TAB_NOTE = "This tab is disabled by PotatoeOptimizer. Manage raid and battleground graphics settings under PotatoeOptimizer's Content Types instead."
 
 -- See Notes.md: disable-tab-preserving-hover
 local function DisableTabPreservingHover(tab)
@@ -368,7 +368,7 @@ end
 
 -- See Notes.md: tag-raid-tab
 local function TagRaidTab(tab)
-	if type(tab) ~= "table" or tab.hfRaidTabOverlay then return end
+	if type(tab) ~= "table" or tab.poptRaidTabOverlay then return end
 	local overlay = CreateFrame("Frame", nil, tab)
 	overlay:SetAllPoints(tab)
 	overlay:SetFrameLevel(tab:GetFrameLevel() + 1)
@@ -381,7 +381,7 @@ local function TagRaidTab(tab)
 	overlay:SetScript("OnLeave", function()
 		GameTooltip:Hide()
 	end)
-	tab.hfRaidTabOverlay = overlay
+	tab.poptRaidTabOverlay = overlay
 end
 
 -- See Notes.md: tag-composite-frame

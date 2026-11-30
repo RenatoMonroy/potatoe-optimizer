@@ -5,8 +5,8 @@ local ADDON, ns = ...
 -------------------------------------------------------------------------------
 
 ns.SlashCommands = {
-	Command1 = "/hf",
-	Command2 = "/hyperframe",
+	Command1 = "/popt",
+	Command2 = "/popt",
 }
 
 -------------------------------------------------------------------------------
@@ -145,4 +145,4 @@ end
 -- Shared Tooltip Text
 -------------------------------------------------------------------------------
 
-ns.graphicsTooltip = "These presets adjust the same settings as the game's View Distance, Environmental Detail, and Ground Clutter sliders but are better optimized for varying levels of performance. Low reduces all three settings below the game's default, while Uber increases them beyond the game's maximum. The City preset balances visuals by enhancing nearby details while reducing distant object complexity, making it best suited for cities and densely populated areas. The Custom 1 and Custom 2 presets can be manually adjusted in the Custom Presets subcategory under the Hyperframe category."
+ns.graphicsTooltip = "These presets adjust the same settings as the game's View Distance, Environmental Detail, and Ground Clutter sliders but are better optimized for varying levels of performance. Low reduces all three settings below the game's default, while Uber increases them beyond the game's maximum. The City preset balances visuals by enhancing nearby details while reducing distant object complexity, making it best suited for cities and densely populated areas. The Custom 1 and Custom 2 presets can be manually adjusted in the Custom Presets subcategory under the PotatoeOptimizer category."

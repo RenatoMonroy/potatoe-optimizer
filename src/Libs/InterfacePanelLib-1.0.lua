@@ -27,7 +27,7 @@
 --      UseDefault  - what the panel's "Defaults" button resets to: "addon" (your Default) or "game" (the CVar's
 --                    game-defined default; CVar widgets only)
 --      IsSpecial   - marks a widget as needing supporting code elsewhere (event handlers, apply-on-login, etc.,
---                    like the Display Pet option in Hyperframe); the library indexes these for you
+--                    like the Display Pet option in PotatoeOptimizer); the library indexes these for you
 --
 --
 --  INSTALLATION
@@ -188,7 +188,7 @@
 --                                            (CVar widgets only; this is the default for IsCVar widgets)
 --                              Non-CVar widgets always use "addon".
 --      IsSpecial   (boolean)   Marks the widget as needing supporting code elsewhere in your addon (event
---                              handlers, login application, other frames — e.g. Hyperframe's Display Pet option).
+--                              handlers, login application, other frames — e.g. PotatoeOptimizer's Display Pet option).
 --                              The setting object gets .IPL_IsSpecial = true and the widget record is added to
 --                              Panel.SpecialWidgets so you can iterate them:
 --                                  for key, record in pairs(InterfacePanelLib.Addons["MyAddon"].SpecialWidgets) do ... end
@@ -807,7 +807,7 @@ end
         })
 
     Example — CVar checkbox that defaults to YOUR value instead of the game's, and is flagged special
-    (needs extra code elsewhere, like Hyperframe's Display Pet option):
+    (needs extra code elsewhere, like PotatoeOptimizer's Display Pet option):
         Panel:CreateCheckbox({
             Category   = Category,
             Name       = "Display Pet",

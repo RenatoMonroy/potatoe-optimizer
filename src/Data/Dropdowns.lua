@@ -83,7 +83,7 @@ end
 
 -------------------------------------------------------------------------------
 -- Dropdown Definitions
---   values  : actual values stored in HF_SETTINGS and written to the CVar
+--   values  : actual values stored in POTATOEOPT_SETTINGS and written to the CVar
 --   labels  : display labels (same length as values)
 --   default : actual value (must appear in values)
 -------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ ns.Data.renderScaleDropdown = {
 	values = { 0.25, 0.33, 0.50, 0.66, 0.75, 0.99, 1.00, 1.25, 1.33, 1.50, 1.66, 2.00 },
 	labels = { "25%", "33%", "50%", "66%", "75%", "99%", "100%", "125%", "133%", "150%", "166%", "200%" },
 	default = 1.00,
-	enabledIf = function() return not HF_SETTINGS.Experimental_DynamicRenderScale end,
+	enabledIf = function() return not POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale end,
 	tooltip = ns:GenerateTooltip(
 		"Sets the resolution at which the game world is rendered, independently of UI scale. Values below 100% improve performance; above 100% improve visual quality.",
 		"Lower values may yield significant performance gains, especially when GPU bound.",

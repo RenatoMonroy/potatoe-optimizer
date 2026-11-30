@@ -19,38 +19,38 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 
 	-- 2. Saved Variables ----------------------------------------------------
 
-	HF_SETTINGS = HF_SETTINGS or {}
-	local isNewUser = (next(HF_SETTINGS) == nil)
+	POTATOEOPT_SETTINGS = POTATOEOPT_SETTINGS or {}
+	local isNewUser = (next(POTATOEOPT_SETTINGS) == nil)
 
 	if isNewUser then
-		HF_SETTINGS.reloaded = false
-		HF_SETTINGS.NewLogin = true
+		POTATOEOPT_SETTINGS.reloaded = false
+		POTATOEOPT_SETTINGS.NewLogin = true
 		-- lastAppliedContentType stays unset so DeterminePreset assigns it from the player's actual location.
-		HF_SETTINGS.preset = 0
+		POTATOEOPT_SETTINGS.preset = 0
 		Backup:CreateBaseline()	-- Moved from step 2 to here so that the baseline is created on first use, not every login. Backfill will ensure that new CVars are added to the baseline on every login.
 	end
 
 	-- See Notes.md: nameplate-defer-global
-	if HF_SETTINGS.Combat_nameplateShowAllDisable == nil then
+	if POTATOEOPT_SETTINGS.Combat_nameplateShowAllDisable == nil then
 		for _, ct in ipairs(ns.Data.contentTypes) do
-			if HF_SETTINGS[ct.variable .. "_nameplateShowAllDisable"] == true then
-				HF_SETTINGS.Combat_nameplateShowAllDisable = true
+			if POTATOEOPT_SETTINGS[ct.variable .. "_nameplateShowAllDisable"] == true then
+				POTATOEOPT_SETTINGS.Combat_nameplateShowAllDisable = true
 				break
 			end
 		end
 	end
 
-	-- Stale keys from when Hyperframe managed RenderFormat (HDR Tuner owns it now).
-	HF_SETTINGS.Experimental_RenderFormat = nil
-	HF_SETTINGS.renderFormatResetDone = nil
+	-- Stale keys from when PotatoeOptimizer managed RenderFormat (HDR Tuner owns it now).
+	POTATOEOPT_SETTINGS.Experimental_RenderFormat = nil
+	POTATOEOPT_SETTINGS.renderFormatResetDone = nil
 
 	-- Set by the tutorial's final Reload UI button (Onboarding.lua ShowTutorialReloadPrompt).
-	if HF_SETTINGS.pendingTutorialComplete then
-		HF_SETTINGS.pendingTutorialComplete = nil
+	if POTATOEOPT_SETTINGS.pendingTutorialComplete then
+		POTATOEOPT_SETTINGS.pendingTutorialComplete = nil
 		UI:ShowFinalMessage()
 	end
 	-- Left over from the old flow (reload before the tutorial); nothing sets it anymore.
-	HF_SETTINGS.pendingWelcomeMessage = nil
+	POTATOEOPT_SETTINGS.pendingWelcomeMessage = nil
 
 	-- 3. Backfill CVars -------------------------------------------------------
 
@@ -67,7 +67,7 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 
 	-- 5. Addon ------------------------------------------------------------------
 
-	UI:CreateHeader(parentCategory, "Addon Settings", "Controls how Hyperframe behaves, including login messages, loading optimizations, and adaptive performance.")
+	UI:CreateHeader(parentCategory, "Addon Settings", "Controls how PotatoeOptimizer behaves, including login messages, loading optimizations, and adaptive performance.")
 
 	UI:CreateCheckboxes(parentCategory, ns.Data.addonSettingsCheckboxes, { keyPrefix = "Global_", scope = "global" })
 	UI:CreateSliders(parentCategory, ns.Data.addonSettingsSliders, { keyPrefix = "Global_", scope = "global" })
@@ -124,13 +124,13 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 
 	-- See Notes.md: onboarding-tour-button-initializers
 	ns.DiscordButtonInitializer = UI:CreateButton(parentCategory, "Discord", "Copy Link", function()
-		UI:ShowCopyableText("Hyperframe Discord", "https://discord.gg/Jnry6pVy73")
+		UI:ShowCopyableText("PotatoeOptimizer Discord", "https://discord.gg/Jnry6pVy73")
 		UI:OnboardingDiscordLinkClicked()
 	end, "Opens a copyable Discord invite link for questions or support.")
 
 	-- Diagnostic Tools ----------------------------------------------------------
 
-	UI:CreateHeader(parentCategory, "Diagnostic Tools", "Inspect the CVars Hyperframe manages and measure live performance so setting changes can be verified against real numbers.")
+	UI:CreateHeader(parentCategory, "Diagnostic Tools", "Inspect the CVars PotatoeOptimizer manages and measure live performance so setting changes can be verified against real numbers.")
 
 	UI:CreateButton(parentCategory, "Console Variable Manager", "Open", function()
 			if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("ConsoleVariableManager") then
@@ -172,20 +172,20 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 
 	-- Uninstall -----------------------------------------------------------------
 
-	UI:CreateHeader(parentCategory, "Uninstall Addon", "Restores all settings to their state before Hyperframe was first used and removes the addon's saved data.")
+	UI:CreateHeader(parentCategory, "Uninstall Addon", "Restores all settings to their state before PotatoeOptimizer was first used and removes the addon's saved data.")
 
 	UI:CreateButton(parentCategory, "Uninstall Addon", "Uninstall", function()
 		if ns.uninstallPending then return end
 		ns.uninstallPending = true
 		UI:ShowConfirm(
-			"Hyperframe Uninstall",
-			"Are you sure you want to uninstall Hyperframe?\n\n" .. ns.r .. "Uninstalling the addon will restore your settings to their state from when you first used the addon.",
+			"PotatoeOptimizer Uninstall",
+			"Are you sure you want to uninstall PotatoeOptimizer?\n\n" .. ns.r .. "Uninstalling the addon will restore your settings to their state from when you first used the addon.",
 			"Yes", function() Backup:RestoreSettings() end,
 			"No", function() ns.uninstallPending = false end
 		)
 	end, "Restores your settings to their state before the addon was first used, then disables the addon and reloads the game.\n\n"
 		.. ns.b .. "Backup Date: " .. ns.w
-		.. ((HF_BACKUP and HF_BACKUP.LastBackupDate) and tostring(HF_BACKUP.LastBackupDate) or "N/A"))
+		.. ((POTATOEOPT_BACKUP and POTATOEOPT_BACKUP.LastBackupDate) and tostring(POTATOEOPT_BACKUP.LastBackupDate) or "N/A"))
 
 	-- Content Settings ------------------------------------------------------------
 
@@ -251,11 +251,11 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 
 			-- Carry over the checkbox state saved under its old standalone-checkbox key.
 			local oldCustomKey = opts.keyPrefix .. "UseCustomViewDistances"
-			if HF_SETTINGS[oldCustomKey] ~= nil then
-				if HF_SETTINGS[opts.keyPrefix .. "CustomViewDistance_CheckBox"] == nil then
-					HF_SETTINGS[opts.keyPrefix .. "CustomViewDistance_CheckBox"] = HF_SETTINGS[oldCustomKey]
+			if POTATOEOPT_SETTINGS[oldCustomKey] ~= nil then
+				if POTATOEOPT_SETTINGS[opts.keyPrefix .. "CustomViewDistance_CheckBox"] == nil then
+					POTATOEOPT_SETTINGS[opts.keyPrefix .. "CustomViewDistance_CheckBox"] = POTATOEOPT_SETTINGS[oldCustomKey]
 				end
-				HF_SETTINGS[oldCustomKey] = nil
+				POTATOEOPT_SETTINGS[oldCustomKey] = nil
 			end
 
 			UI:CreateCheckboxSlider(contentCategory, opts,
@@ -310,14 +310,14 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 					step = 1,
 					default = ns.nameplateAddonDefault,
 					special = "NameplateMaxDistance",
-					tooltip = "Controls the maximum distance at which nameplates are visible." .. ns.g .. "\n\nA lower value may improve performance by reducing CPU and GPU workloads." .. ns.b .. "\n\nRecommended: " .. ns.w .. ns.nameplateAddonDefault .. ns.b .. "\nDefault: " .. ns.w .. ns.nameplateGameDefault .. ns.r .. "\n\nThis setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want Hyperframe to manage this setting again.",
+					tooltip = "Controls the maximum distance at which nameplates are visible." .. ns.g .. "\n\nA lower value may improve performance by reducing CPU and GPU workloads." .. ns.b .. "\n\nRecommended: " .. ns.w .. ns.nameplateAddonDefault .. ns.b .. "\nDefault: " .. ns.w .. ns.nameplateGameDefault .. ns.r .. "\n\nThis setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want PotatoeOptimizer to manage this setting again.",
 				},
 				{
 					name = "Nameplate Max Distance",
 					default = false,
 					special = "NameplateMaxDistanceEnable",
-					enabledIf = function() return not HF_SETTINGS.Combat_nameplateShowAllDisable end,
-					tooltip = "Leave this option disabled to allow other addons to manage the Nameplate Max Distance setting." .. ns.b .. "\n\nRecommended: " .. ns.w .. "Enabled" .. ns.r .. "\n\nToggling this option or restoring defaults will reset all Nameplate Max Distance checkboxes across all content types.\n\nThis setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want Hyperframe to manage this setting again.",
+					enabledIf = function() return not POTATOEOPT_SETTINGS.Combat_nameplateShowAllDisable end,
+					tooltip = "Leave this option disabled to allow other addons to manage the Nameplate Max Distance setting." .. ns.b .. "\n\nRecommended: " .. ns.w .. "Enabled" .. ns.r .. "\n\nToggling this option or restoring defaults will reset all Nameplate Max Distance checkboxes across all content types.\n\nThis setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want PotatoeOptimizer to manage this setting again.",
 				})
 
 			-- Graphics Settings
@@ -413,7 +413,7 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 		UI:CreateDropdowns(combatCategory, ns.Data.cameraDropdowns, { keyPrefix = "Combat_", scope = "global" })
 	end
 
-	UI:CreateHeader(combatCategory, "Nameplates", "Controls whether Hyperframe manages the Always Show Nameplates and Nameplate Max Distance settings on every Content Settings page, or defers them to another addon.")
+	UI:CreateHeader(combatCategory, "Nameplates", "Controls whether PotatoeOptimizer manages the Always Show Nameplates and Nameplate Max Distance settings on every Content Settings page, or defers them to another addon.")
 	-- See Notes.md: onboarding-tour-button-initializers
 	local nameplateCheckboxOpts = { keyPrefix = "Combat_", scope = "global" }
 	UI:CreateCheckboxes(combatCategory, ns.Data.nameplateCheckboxes, nameplateCheckboxOpts)
@@ -429,7 +429,7 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 		end, "Sets Max Frame Latency to 1, enabling single buffering instead of double or triple buffering, then restarts the graphics engine to apply the change."
 			.. ns.g .. "\n\nThis can reduce input lag by minimizing the number of frames queued between your inputs and the display."
 			.. ns.r .. "\n\nThis must be run at each login because the game resets the value to 2, which is hardcoded and cannot be changed by the addon.\n\nThe game will briefly pause while the graphics engine restarts."
-			.. ns.b .. "\n\nSlash Command: " .. ns.w .. "/hf sbuf")
+			.. ns.b .. "\n\nSlash Command: " .. ns.w .. "/popt sbuf")
 	end
 
 	if UI:AnyDefinitionAvailable(ns.Data.visualFeedbackCheckboxes) then
@@ -534,7 +534,7 @@ EventUtil.ContinueOnAddOnLoaded(ADDON, function()
 	-- Initial UI State -------------------------------------------------------------------
 
 	-- Reuses the special handler so initial state and later toggles share one implementation.
-	ns.Apply.SpecialHandlers.HidePlayerHitIndicator(nil, HF_SETTINGS.Combat_HidePlayerHitIndicator)
+	ns.Apply.SpecialHandlers.HidePlayerHitIndicator(nil, POTATOEOPT_SETTINGS.Combat_HidePlayerHitIndicator)
 
 	-- New User Setup Window ------------------------------------------------------------------
 

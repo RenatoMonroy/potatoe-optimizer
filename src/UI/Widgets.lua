@@ -132,10 +132,10 @@ local function BuildProxyOptions(category, entry, displayName, tooltip, def)
 		Default  = entry.default,
 		Tooltip  = tooltip,
 		GetValue = function()
-			local value = HF_SETTINGS[entry.key]
+			local value = POTATOEOPT_SETTINGS[entry.key]
 			if value == nil then
 				value = entry.default
-				HF_SETTINGS[entry.key] = value
+				POTATOEOPT_SETTINGS[entry.key] = value
 			end
 			return value
 		end,
@@ -143,7 +143,7 @@ local function BuildProxyOptions(category, entry, displayName, tooltip, def)
 			if entry.kind == "number" and entry.decimals then
 				value = ns:Round(value, 2)
 			end
-			HF_SETTINGS[entry.key] = value
+			POTATOEOPT_SETTINGS[entry.key] = value
 			-- Adopting a value another addon already wrote to the CVar: just store it.
 			if ns.Apply:IsAdoptingExternal() then return end
 			ns.Apply:OnSettingChanged(entry, value)
@@ -247,13 +247,13 @@ function UI:CreateSlider(category, def, opts)
 	if def.neighborhoodOverride then
 		local baseGetValue = options.GetValue
 		options.GetValue = function()
-			if HF_SETTINGS.lastAppliedContentType == "Neighborhood" then
+			if POTATOEOPT_SETTINGS.lastAppliedContentType == "Neighborhood" then
 				return def.max
 			end
 			return baseGetValue()
 		end
 		options.EnabledIf = function()
-			return HF_SETTINGS.lastAppliedContentType ~= "Neighborhood"
+			return POTATOEOPT_SETTINGS.lastAppliedContentType ~= "Neighborhood"
 		end
 	end
 
@@ -304,7 +304,7 @@ end
 local function ApplyCompositeEnabledOverlay(frame, enabledIf, tooltipText)
 	if type(frame) ~= "table" then return end
 
-	local overlay = frame.hfEnabledOverlay
+	local overlay = frame.poptEnabledOverlay
 	if not overlay then
 		overlay = CreateFrame("Frame", nil, frame)
 		overlay:SetAllPoints(frame)
@@ -318,7 +318,7 @@ local function ApplyCompositeEnabledOverlay(frame, enabledIf, tooltipText)
 		overlay:SetScript("OnLeave", function()
 			SettingsTooltip:Hide()
 		end)
-		frame.hfEnabledOverlay = overlay
+		frame.poptEnabledOverlay = overlay
 	end
 
 	local enabled = enabledIf()

@@ -15,7 +15,7 @@ local function GetPresetInfoFrame()
 
 	local maxRows = #ns.Data.presetDisplayInfo
 
-	local frame = CreateFrame("Frame", "HyperframePresetInfoFrame", UIParent, "BasicFrameTemplateWithInset")
+	local frame = CreateFrame("Frame", "PotatoeOptimizerPresetInfoFrame", UIParent, "BasicFrameTemplateWithInset")
 	frame:SetSize(300, 348)
 	frame:SetPoint("CENTER")
 	frame:SetFrameStrata("DIALOG")
@@ -31,7 +31,7 @@ local function GetPresetInfoFrame()
 	frame.TitleText:SetPoint("TOP", frame, "TOP", 0, -5)
 	frame:Hide()
 
-	tinsert(UISpecialFrames, "HyperframePresetInfoFrame")
+	tinsert(UISpecialFrames, "PotatoeOptimizerPresetInfoFrame")
 
 	frame.rows = {}
 	for i = 1, maxRows do
@@ -52,7 +52,7 @@ end
 function UI:ShowPresetInfoPopup(contentType)
 	local frame = GetPresetInfoFrame()
 
-	local preset = HF_SETTINGS["GraphicsPresets_" .. contentType.variable] or contentType.defaultPreset
+	local preset = POTATOEOPT_SETTINGS["GraphicsPresets_" .. contentType.variable] or contentType.defaultPreset
 	local presetName = ns.Data.presetNames[preset] or "Unknown"
 
 	frame.TitleText:SetText(contentType.name .. " (" .. presetName .. ")")

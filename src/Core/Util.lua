@@ -14,7 +14,7 @@ end
 
 local function BuildPrefix(msg)
 	local color = LeadingColor(msg) or DEFAULT_BRACKET_COLOR
-	return color .. "[" .. NAME_COLOR .. "Hyperframe" .. color .. "]:"
+	return color .. "[" .. NAME_COLOR .. "PotatoeOptimizer" .. color .. "]:"
 end
 
 function ns:Print(msg)
@@ -23,7 +23,7 @@ end
 
 -- Respects the "Chat Messages" addon option.
 function ns:Announce(msg)
-	if HF_SETTINGS and HF_SETTINGS.Global_DisplayCurrentPreset then
+	if POTATOEOPT_SETTINGS and POTATOEOPT_SETTINGS.Global_DisplayCurrentPreset then
 		ns:Print(msg)
 	end
 end

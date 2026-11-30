@@ -1,4 +1,4 @@
-﻿local ADDON, ns = ...
+local ADDON, ns = ...
 
 -------------------------------------------------------------------------------
 -- Graphics Presets (CVar Maps)
@@ -1227,7 +1227,7 @@ ns.Data.ultraQualityCVars = MergeSettings(ns.Data.sharedCVars, {
 })
 
 -------------------------------------------------------------------------------
--- CVars Restored to Game Defaults by /hf defaults
+-- CVars Restored to Game Defaults by /popt defaults
 -------------------------------------------------------------------------------
 
 ns.Data.cvarsToReset = {

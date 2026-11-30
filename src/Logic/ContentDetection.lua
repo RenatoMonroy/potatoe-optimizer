@@ -13,10 +13,10 @@ local function TransitionToContent(contentVar, caller, onComplete)
 	-- See Notes.md: transition-classification-done
 	ns.determineRun = nil
 
-	local changed = HF_SETTINGS.lastAppliedContentType ~= contentVar
+	local changed = POTATOEOPT_SETTINGS.lastAppliedContentType ~= contentVar
 	local firstSinceLoad = not ns.loginTransitionDone
 	if changed then
-		HF_SETTINGS.lastAppliedContentType = contentVar
+		POTATOEOPT_SETTINGS.lastAppliedContentType = contentVar
 		-- See Notes.md: transition-announce-timing
 		if not ns.AddonInit or ns.loginTransitionDone then
 			ns.pendingPresetAnnounce = contentVar
@@ -25,14 +25,14 @@ local function TransitionToContent(contentVar, caller, onComplete)
 	ns.loginTransitionDone = true
 
 	-- See Notes.md: transition-force-reapply
-	Apply:ApplyPreset(HF_SETTINGS["GraphicsPresets_" .. contentVar], changed or firstSinceLoad)
+	Apply:ApplyPreset(POTATOEOPT_SETTINGS["GraphicsPresets_" .. contentVar], changed or firstSinceLoad)
 	Apply:ApplyNeighborhoodPreloadStreaming(contentVar)
 	Apply:ApplyContentSettings(contentVar, onComplete)
 end
 
 function Content:DeterminePreset(event, applyRegardless, caller, onComplete)
 	if event == "PLAYER_LOGIN" then
-		HF_SETTINGS.loggedOut = nil
+		POTATOEOPT_SETTINGS.loggedOut = nil
 	end
 
 	-- See Notes.md: determine-preset-pending-completion
@@ -140,7 +140,7 @@ function Content:ZoneChanged(event)
 	end
 	ns.zoneChangeTimer = C_Timer.NewTimer(ns.debounceInterval, function()
 		ns.zoneChangeTimer = nil
-		if not HF_SETTINGS.loggedOut then
+		if not POTATOEOPT_SETTINGS.loggedOut then
 			Content:DeterminePreset(event)
 		end
 	end)
@@ -208,8 +208,8 @@ local function InEnclosedSpace()
 	if IsIndoors() then return true end
 
 	-- See Notes.md: enclosed-space-per-content-type
-	local activeType = HF_SETTINGS.lastAppliedContentType
-	if not activeType or not HF_SETTINGS[activeType .. "_LowerViewDistanceMountCheck"] then
+	local activeType = POTATOEOPT_SETTINGS.lastAppliedContentType
+	if not activeType or not POTATOEOPT_SETTINGS[activeType .. "_LowerViewDistanceMountCheck"] then
 		return false
 	end
 
@@ -227,7 +227,7 @@ end
 
 -- See Notes.md: update-view-distance-stateless
 function Content:UpdateViewDistance()
-	if not HF_SETTINGS.Global_LowerViewDistance then return end
+	if not POTATOEOPT_SETTINGS.Global_LowerViewDistance then return end
 
 	-- See Notes.md: dont-race-the-preset
 	if PresetTransitionInFlight() then
@@ -254,7 +254,7 @@ function Content:UpdateViewDistance()
 			horizonStart = horizonStart + 200
 		end
 	else
-		farclip, horizonClip, horizonStart = Apply:GetActiveViewDistances(HF_SETTINGS.lastAppliedContentType, HF_SETTINGS.preset)
+		farclip, horizonClip, horizonStart = Apply:GetActiveViewDistances(POTATOEOPT_SETTINGS.lastAppliedContentType, POTATOEOPT_SETTINGS.preset)
 		-- No preset in force yet (mid-transition): the follow-up apply re-checks.
 		if not horizonClip then return end
 	end
@@ -276,7 +276,7 @@ ns.ContentEventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 ns.ContentEventFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 
 ns.ContentEventFrame:SetScript("OnEvent", function(self, event, ...)
-	if not HF_SETTINGS then return end
+	if not POTATOEOPT_SETTINGS then return end
 
 	if event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_UPDATE_RESTING" then
 		Content:ZoneChanged(event)

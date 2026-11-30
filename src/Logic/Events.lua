@@ -8,30 +8,30 @@ local CVars = ns.CVars
 -------------------------------------------------------------------------------
 
 hooksecurefunc("ReloadUI", function()
-	if HF_SETTINGS ~= nil then
-		HF_SETTINGS.reloaded = true
-		HF_SETTINGS.loggedOut = false
+	if POTATOEOPT_SETTINGS ~= nil then
+		POTATOEOPT_SETTINGS.reloaded = true
+		POTATOEOPT_SETTINGS.loggedOut = false
 	end
 end)
 
 hooksecurefunc("Logout", function()
-	if HF_SETTINGS ~= nil then
-		HF_SETTINGS.loggedOut = true
-		HF_SETTINGS.reloaded = false
+	if POTATOEOPT_SETTINGS ~= nil then
+		POTATOEOPT_SETTINGS.loggedOut = true
+		POTATOEOPT_SETTINGS.reloaded = false
 	end
 end)
 
 hooksecurefunc("Quit", function()
-	if HF_SETTINGS ~= nil then
-		HF_SETTINGS.loggedOut = true
-		HF_SETTINGS.reloaded = false
+	if POTATOEOPT_SETTINGS ~= nil then
+		POTATOEOPT_SETTINGS.loggedOut = true
+		POTATOEOPT_SETTINGS.reloaded = false
 	end
 end)
 
 hooksecurefunc("ForceQuit", function()
-	if HF_SETTINGS ~= nil then
-		HF_SETTINGS.loggedOut = true
-		HF_SETTINGS.reloaded = false
+	if POTATOEOPT_SETTINGS ~= nil then
+		POTATOEOPT_SETTINGS.loggedOut = true
+		POTATOEOPT_SETTINGS.reloaded = false
 	end
 end)
 
@@ -70,10 +70,10 @@ local function OnLoginSettingsApplied()
 	if ns.reset then return end
 	ns.AddonInit = false
 
-	if HF_SETTINGS.NewLogin then
-		HF_SETTINGS.NewLogin = false
+	if POTATOEOPT_SETTINGS.NewLogin then
+		POTATOEOPT_SETTINGS.NewLogin = false
 		ns.UI:ShowSetupComplete()
-	elseif HF_SETTINGS.reloaded == false then
+	elseif POTATOEOPT_SETTINGS.reloaded == false then
 		ns:Announce(ns.g .. "All settings have been successfully applied. You can now make changes.")
 	end
 end
@@ -83,8 +83,8 @@ local function OnEvent(self, event, ...)
 	if event == "PLAYER_LOGIN" then
 
 		-- See Notes.md: dynamic-render-scale-forever-hidden
-		if ns.isForever and HF_SETTINGS.Experimental_DynamicRenderScale then
-			HF_SETTINGS.Experimental_DynamicRenderScale = false
+		if ns.isForever and POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale then
+			POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale = false
 			CVars:Set("DynamicRenderScale", false)
 		end
 
@@ -111,8 +111,8 @@ local function OnEvent(self, event, ...)
 		end)
 
 		-- Login message for existing users; OnLoginSettingsApplied sends the completion message.
-		if not HF_SETTINGS.NewLogin then
-			if HF_SETTINGS.reloaded == false then
+		if not POTATOEOPT_SETTINGS.NewLogin then
+			if POTATOEOPT_SETTINGS.reloaded == false then
 				C_Timer.After(0.5, function()
 					ns:Announce("Settings are being applied. Please avoid making any changes until the process is complete.")
 				end)
@@ -123,7 +123,7 @@ local function OnEvent(self, event, ...)
 
 	elseif event == "PLAYER_LOGOUT" then
 
-		if not ns.reset and HF_SETTINGS then
+		if not ns.reset and POTATOEOPT_SETTINGS then
 			-- See Notes.md: adaptive-performance-logout
 			if ns.Adaptive.ReleaseAll then
 				ns.Adaptive:ReleaseAll()
@@ -134,14 +134,14 @@ local function OnEvent(self, event, ...)
 				ns.zoneChangeTimer = nil
 			end
 
-			if not HF_SETTINGS.reloaded then
-				HF_SETTINGS.preset = 0
-				HF_SETTINGS.lastAppliedContentType = "Nothing"
+			if not POTATOEOPT_SETTINGS.reloaded then
+				POTATOEOPT_SETTINGS.preset = 0
+				POTATOEOPT_SETTINGS.lastAppliedContentType = "Nothing"
 
 				-- See Notes.md: restore-loading-frame-cap-on-logout
 				Apply:RestoreLoadingFrameCap()
 
-				if HF_SETTINGS.Global_manageLogoutSettings == true then
+				if POTATOEOPT_SETTINGS.Global_manageLogoutSettings == true then
 					CVars:ApplyMap(ns.Data.optimizedLogoutSettings)
 				end
 			end
@@ -199,16 +199,16 @@ local function OnEvent(self, event, ...)
 			debounceTimerRosterUpdate:Cancel()
 		end
 		debounceTimerRosterUpdate = C_Timer.NewTimer(2.0, function()
-			if HF_SETTINGS.lastAppliedContentType == "SmallRaid" or HF_SETTINGS.lastAppliedContentType == "LargeRaid" then
-				HF_SETTINGS.preset = 0
+			if POTATOEOPT_SETTINGS.lastAppliedContentType == "SmallRaid" or POTATOEOPT_SETTINGS.lastAppliedContentType == "LargeRaid" then
+				POTATOEOPT_SETTINGS.preset = 0
 				ns.Content:DeterminePreset(event)
 			end
 		end)
 
 	elseif event == "TALKINGHEAD_REQUESTED" then
-		local activeType = HF_SETTINGS.lastAppliedContentType
+		local activeType = POTATOEOPT_SETTINGS.lastAppliedContentType
 		-- See Notes.md: talkinghead-instant-hide
-		if activeType and HF_SETTINGS[activeType .. "_hideTalkingHeadFrame"] then
+		if activeType and POTATOEOPT_SETTINGS[activeType .. "_hideTalkingHeadFrame"] then
 			C_TalkingHead.IgnoreCurrentTalkingHead()
 			-- Ignore() alone still lets the frame flash in, so drop alpha immediately.
 			if TalkingHeadFrame then
@@ -295,6 +295,6 @@ if ns.isRetail and not ns.isForever then
 end
 
 ns.EventFrame:SetScript("OnEvent", function(self, event, ...)
-	if not HF_SETTINGS and event ~= "PLAYER_LOGIN" then return end
+	if not POTATOEOPT_SETTINGS and event ~= "PLAYER_LOGIN" then return end
 	OnEvent(self, event, ...)
 end)

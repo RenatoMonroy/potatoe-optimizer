@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: PotatoeOptimizer
-## SavedVariables: HF_SETTINGS, HF_BACKUP
+## SavedVariables: POTATOEOPT_SETTINGS, POTATOEOPT_BACKUP
 ## IconTexture: Interface\Icons\INV_Misc_Food_07
 ## Notes: Ajusta dinamicamente la configuracion grafica segun el tipo de contenido para optimizar los FPS, la tasa de fotogramas, el rendimiento y la calidad visual. Incluye ajustes preestablecidos para mazmorras, incursiones, arenas y mas, con opciones personalizables para la distancia de vision, el nivel de detalle (LOD) y los efectos de particulas.
 ## OptionalDeps: InterfacePanelLib

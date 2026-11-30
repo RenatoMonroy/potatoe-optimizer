@@ -14,7 +14,7 @@ local function GetCopyTextFrame()
 		return UI.CopyTextFrame
 	end
 
-	local frame = CreateFrame("Frame", "HyperframeCopyTextFrame", UIParent, "BasicFrameTemplateWithInset")
+	local frame = CreateFrame("Frame", "PotatoeOptimizerCopyTextFrame", UIParent, "BasicFrameTemplateWithInset")
 	frame:SetSize(360, 110)
 	frame:SetPoint("CENTER")
 	frame:SetFrameStrata("DIALOG")
@@ -26,7 +26,7 @@ local function GetCopyTextFrame()
 	frame.TitleText:SetPoint("TOP", frame, "TOP", 0, -5)
 	frame:Hide()
 
-	tinsert(UISpecialFrames, "HyperframeCopyTextFrame")
+	tinsert(UISpecialFrames, "PotatoeOptimizerCopyTextFrame")
 
 	frame.hint = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	frame.hint:SetPoint("TOPLEFT", frame.InsetBg, "TOPLEFT", 12, -14)

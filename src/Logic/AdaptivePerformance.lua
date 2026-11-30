@@ -1,7 +1,7 @@
 local ADDON, ns = ...
 
 -------------------------------------------------------------------------------
--- Adaptive Performance (Hyperframe > Addon Settings; Retail Only)
+-- Adaptive Performance (PotatoeOptimizer > Addon Settings; Retail Only)
 --   See Notes.md: adaptive-performance-overview
 -------------------------------------------------------------------------------
 
@@ -54,8 +54,8 @@ local lastRaise        -- { time, from } for bounce detection
 
 -- Never runs alongside Dynamic Render Scale. See Notes.md: dynamic-render-scale-adaptive-exclusion
 local function IsEnabled()
-	return HF_SETTINGS and HF_SETTINGS.Global_AdaptivePerformance == true
-		and HF_SETTINGS.Experimental_DynamicRenderScale ~= true
+	return POTATOEOPT_SETTINGS and POTATOEOPT_SETTINGS.Global_AdaptivePerformance == true
+		and POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale ~= true
 end
 
 local function Debug(msg)
@@ -390,10 +390,10 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 
 frame:SetScript("OnEvent", function(self, event)
-	if not HF_SETTINGS then return end
+	if not POTATOEOPT_SETTINGS then return end
 	if event ~= "PLAYER_ENTERING_WORLD" then return end
 	-- Both saved on (from before the exclusion existed): Dynamic Render Scale keeps the CVar it already set.
-	if HF_SETTINGS.Global_AdaptivePerformance and HF_SETTINGS.Experimental_DynamicRenderScale then
+	if POTATOEOPT_SETTINGS.Global_AdaptivePerformance and POTATOEOPT_SETTINGS.Experimental_DynamicRenderScale then
 		ns.Apply:UncheckExclusive("Global_AdaptivePerformance")
 	elseif IsEnabled() then
 		Adaptive:Start()

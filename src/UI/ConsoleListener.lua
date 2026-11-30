@@ -6,7 +6,7 @@ local ADDON, ns = ...
 --   running on an integrated GPU while a discrete GPU is available.
 -------------------------------------------------------------------------------
 
-local listenerFrame = CreateFrame("Frame", "HF_ConsoleListenerFrame")
+local listenerFrame = CreateFrame("Frame", "POTATOEOPT_ConsoleListenerFrame")
 listenerFrame:RegisterEvent("CONSOLE_MESSAGE")
 
 local gpuList = {}
@@ -35,7 +35,7 @@ end)
 
 local function CheckGPU()
 	if ns.reset then return end
-	if not HF_SETTINGS or HF_SETTINGS.reloaded ~= false then return end
+	if not POTATOEOPT_SETTINGS or POTATOEOPT_SETTINGS.reloaded ~= false then return end
 
 	ResetGpuData()
 

@@ -7,7 +7,7 @@ local ADDON, ns = ...
 --   special  : name of a handler in Logic\Apply.lua for non-standard behavior
 -------------------------------------------------------------------------------
 
--- Hyperframe - Addon Settings
+-- PotatoeOptimizer - Addon Settings
 ns.Data.addonSettingsCheckboxes = {
 	{ -- Adaptive Performance
 		name = "Adaptive Performance",
@@ -21,7 +21,7 @@ ns.Data.addonSettingsCheckboxes = {
 			"Each step trims settings that can change without a restart or flicker, such as particle density, ground clutter, weather, light distance, and shadow softness. Steps down only after FPS stays low for several seconds, and steps up only after a much longer stable period, so brief dips and spikes are ignored.",
 			"User Preference",
 			"Disabled",
-			"Your saved settings and the values shown in Hyperframe are never changed; the reductions sit on top of them and are removed when FPS recovers, when this is disabled, or at logout.\n\nRaising a step back up is held during combat.\n\nEnabling this disables Dynamic Render Scale, since both adjust graphics toward the same target FPS and would fight each other."
+			"Your saved settings and the values shown in PotatoeOptimizer are never changed; the reductions sit on top of them and are removed when FPS recovers, when this is disabled, or at logout.\n\nRaising a step back up is held during combat.\n\nEnabling this disables Dynamic Render Scale, since both adjust graphics toward the same target FPS and would fight each other."
 		)
 	},
 	{ -- Chat Messages
@@ -81,13 +81,13 @@ ns.Data.combatSettingsCheckboxes = {
 		variable = "nameplateShowAll",
 		special = "NameplateShowAll",
 		default = false,
-		enabledIf = function() return not HF_SETTINGS.Combat_nameplateShowAllDisable end,
+		enabledIf = function() return not POTATOEOPT_SETTINGS.Combat_nameplateShowAllDisable end,
 		tooltip = ns:GenerateTooltip(
 			"When enabled, this setting displays all nameplates in the game world.",
 			"Disabling this option may improve performance by reducing CPU and GPU workloads.",
 			"User Preference",
 			"Disabled",
-			"This setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want Hyperframe to manage this setting again."
+			"This setting cannot be modified during combat.\n\nGrey and unavailable while Defer to Other Addons (Combat Settings > Nameplates) is enabled. Disable it there if you want PotatoeOptimizer to manage this setting again."
 		)
 	},
 	{ -- Buff Durations
@@ -613,11 +613,11 @@ ns.Data.nameplateCheckboxes = {
 		special = "NameplateShowAllDisable",
 		default = false,
 		tooltip = ns:GenerateTooltip(
-			"When enabled, this setting stops Hyperframe from managing Always Show Nameplates and Nameplate Max Distance for every content type, so another addon (e.g., Plater) can control them instead.",
+			"When enabled, this setting stops PotatoeOptimizer from managing Always Show Nameplates and Nameplate Max Distance for every content type, so another addon (e.g., Plater) can control them instead.",
 			nil,
 			"Disabled",
 			nil,
-			"Applies globally, not per content type: the Always Show Nameplates and Nameplate Max Distance controls on every Content Settings page grey out while this is enabled. Disable it here to let Hyperframe manage them again.\n\nThis setting cannot be modified during combat."
+			"Applies globally, not per content type: the Always Show Nameplates and Nameplate Max Distance controls on every Content Settings page grey out while this is enabled. Disable it here to let PotatoeOptimizer manage them again.\n\nThis setting cannot be modified during combat."
 		)
 	},
 }

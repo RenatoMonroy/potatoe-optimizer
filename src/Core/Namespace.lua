@@ -3,11 +3,11 @@ local ADDON, ns = ...
 -------------------------------------------------------------------------------
 -- Addon Namespace
 --   Every file receives this private table via `local ADDON, ns = ...`.
---   Nothing is written to _G except SavedVariables (HF_SETTINGS, HF_BACKUP),
+--   Nothing is written to _G except SavedVariables (POTATOEOPT_SETTINGS, POTATOEOPT_BACKUP),
 --   slash command globals, and named frames required by the game.
 -------------------------------------------------------------------------------
 
-ns.AddonName     = "Hyperframe"
+ns.AddonName     = "PotatoeOptimizer"
 ns.AddonFileName = ADDON
 
 -------------------------------------------------------------------------------

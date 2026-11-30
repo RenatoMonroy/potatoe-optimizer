@@ -32,8 +32,8 @@ end
 -------------------------------------------------------------------------------
 
 function Registry:SeedValue(entry)
-	if HF_SETTINGS[entry.key] ~= nil then return end
-	HF_SETTINGS[entry.key] = entry.default
+	if POTATOEOPT_SETTINGS[entry.key] ~= nil then return end
+	POTATOEOPT_SETTINGS[entry.key] = entry.default
 end
 
 -------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ end
 
 -- The active content type's entry wins over a global one. Used by CVAR_UPDATE reapply.
 function Registry:FindActiveEntryForCVar(cvar)
-	local activeType = HF_SETTINGS and HF_SETTINGS.lastAppliedContentType
+	local activeType = POTATOEOPT_SETTINGS and POTATOEOPT_SETTINGS.lastAppliedContentType
 
 	if activeType then
 		local key = activeType .. "_" .. cvar
@@ -90,7 +90,7 @@ function Registry:SetWidgetValue(key, value)
 	end
 	-- No widget (e.g. filtered out on this client); update storage only.
 	if Registry.entries[key] then
-		HF_SETTINGS[key] = value
+		POTATOEOPT_SETTINGS[key] = value
 	end
 	return false
 end

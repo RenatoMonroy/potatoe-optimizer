@@ -45,11 +45,11 @@ local heroismHaste = {
 }
 
 local function IsEnabled()
-	return HF_SETTINGS and HF_SETTINGS.Combat_AutomaticallyReduceInputLag == true
+	return POTATOEOPT_SETTINGS and POTATOEOPT_SETTINGS.Combat_AutomaticallyReduceInputLag == true
 end
 
 local function GetOffset()
-	return tonumber(HF_SETTINGS and HF_SETTINGS.Combat_AutomaticallyReduceInputLagOffset) or 0
+	return tonumber(POTATOEOPT_SETTINGS and POTATOEOPT_SETTINGS.Combat_AutomaticallyReduceInputLagOffset) or 0
 end
 
 -------------------------------------------------------------------------------
@@ -175,7 +175,7 @@ function Responsiveness:EnableSingleBuffering()
 	C_Timer.After(1, function()
 		-- Combat can start inside the one-second delay; the restart is the expensive half.
 		if ns:InCombat() then
-			ns:Print("Combat started before the graphics engine could restart. Run /hf sbuf again once you're out of combat.")
+			ns:Print("Combat started before the graphics engine could restart. Run /popt sbuf again once you're out of combat.")
 			return
 		end
 		ConsoleExec("gxRestart")
@@ -214,7 +214,7 @@ frame:RegisterEvent("PLAYER_REGEN_ENABLED")
 frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 
 frame:SetScript("OnEvent", function(self, event, ...)
-	if not HF_SETTINGS then return end
+	if not POTATOEOPT_SETTINGS then return end
 
 	if event == "SPELL_UPDATE_COOLDOWN" then
 		local spellID = ...

@@ -6,7 +6,7 @@ local UI = ns.UI
 -- Unified Message Window — See Notes.md: onboarding-window-overview
 -------------------------------------------------------------------------------
 
-local WAITING_TEXT = "Hyperframe is starting for the first time.\n\nPlease wait while your settings are configured.\n\nThis window will update when setup is complete."
+local WAITING_TEXT = "PotatoeOptimizer is starting for the first time.\n\nPlease wait while your settings are configured.\n\nThis window will update when setup is complete."
 
 local COMPLETE_TEXT = "Setup is complete!\n\nClick ".. ns.b .. "Restart" .. ns.w .. " below to restart the graphics and sound engines.\n\nThe tutorial will begin once the restart finishes."
 
@@ -15,15 +15,15 @@ local WELCOME_TEXT = "Click the " .. ns.b .. "Continue" .. ns.w .. " button belo
 local TUTORIAL_RELOAD_TEXT = "You're all set!\n\nClick " .. ns.b .. "Reload UI" .. ns.w .. " below to save your settings and finish the tutorial."
 
 local FINAL_TEXT = "The tutorial is complete!"
-	.. "\n\nType " .. ns.b .. "/hf" .. ns.w .. " to open the addon settings, or " .. ns.b .. "/hf help" .. ns.w .. " to view available slash commands."
-	.. ns.r .. "\n\nIf you're unhappy with the addon, use the Uninstall button under the Hyperframe category before disabling or uninstalling it."
+	.. "\n\nType " .. ns.b .. "/popt" .. ns.w .. " to open the addon settings, or " .. ns.b .. "/popt help" .. ns.w .. " to view available slash commands."
+	.. ns.r .. "\n\nIf you're unhappy with the addon, use the Uninstall button under the PotatoeOptimizer category before disabling or uninstalling it."
 
 local function GetSetupFrame()
 	if UI.SetupFrame then
 		return UI.SetupFrame
 	end
 
-	local frame = CreateFrame("Frame", "HyperframeSetupFrame", UIParent, "BasicFrameTemplateWithInset")
+	local frame = CreateFrame("Frame", "PotatoeOptimizerSetupFrame", UIParent, "BasicFrameTemplateWithInset")
 	frame:SetSize(320, 200)
 	frame:SetPoint("CENTER", 0, 200)
 	frame:SetFrameStrata("DIALOG")
@@ -47,7 +47,7 @@ local function GetSetupFrame()
 
 	frame.TitleText:ClearAllPoints()
 	frame.TitleText:SetPoint("TOP", frame, "TOP", 0, -5)
-	frame.TitleText:SetText("Hyperframe Setup")
+	frame.TitleText:SetText("PotatoeOptimizer Setup")
 	frame:Hide()
 
 	frame.text = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
@@ -77,7 +77,7 @@ local function GetSetupFrame()
 	end
 
 	-- See Notes.md: onboarding-helptip-system
-	local HELPTIP_SYSTEM = "HyperframeSetupArrow"
+	local HELPTIP_SYSTEM = "PotatoeOptimizerSetupArrow"
 
 	local function PointHelpTipAtActionButton()
 		if not HelpTip then return end
@@ -101,7 +101,7 @@ local function GetSetupFrame()
 	-- See Notes.md: onboarding-reload-stage
 	frame.ShowReloadStage = function(text, onReload, title)
 		ResetToSingleButtonLayout()
-		frame.TitleText:SetText(title or "Hyperframe Setup")
+		frame.TitleText:SetText(title or "PotatoeOptimizer Setup")
 		frame.text:SetText(text)
 		frame.actionButton:SetText("Reload UI")
 		frame.actionButton:SetScript("OnClick", function()
@@ -116,7 +116,7 @@ local function GetSetupFrame()
 	-- Single Restart button; onRestarted decides what the window turns into once the engines are back.
 	local function ShowRestartButton(restartText, title, onRestarted)
 		ResetToSingleButtonLayout()
-		frame.TitleText:SetText(title or "Hyperframe Setup")
+		frame.TitleText:SetText(title or "PotatoeOptimizer Setup")
 		frame.text:SetText(restartText)
 		frame.actionButton:SetText("Restart")
 		frame.actionButton:SetScript("OnClick", function()
@@ -153,7 +153,7 @@ local function GetSetupFrame()
 
 	-- See Notes.md: onboarding-welcome-stage
 	frame.ShowWelcomeStage = function()
-		frame.TitleText:SetText("Hyperframe Tutorial")
+		frame.TitleText:SetText("PotatoeOptimizer Tutorial")
 		frame.text:SetText(WELCOME_TEXT)
 
 		frame.actionButton:SetSize(120, 22)
@@ -185,7 +185,7 @@ local function GetSetupFrame()
 
 	-- See Notes.md: onboarding-final-stage
 	frame.ShowFinalStage = function()
-		frame.TitleText:SetText("Hyperframe Tutorial")
+		frame.TitleText:SetText("PotatoeOptimizer Tutorial")
 		HideHelpTipOnActionButton()
 		frame.text:SetText(FINAL_TEXT)
 
@@ -260,10 +260,10 @@ end
 function UI:ShowTutorialReloadPrompt()
 	local frame = GetSetupFrame()
 	frame.ShowReloadStage(TUTORIAL_RELOAD_TEXT, function()
-		if HF_SETTINGS then
-			HF_SETTINGS.pendingTutorialComplete = true
+		if POTATOEOPT_SETTINGS then
+			POTATOEOPT_SETTINGS.pendingTutorialComplete = true
 		end
-	end, "Hyperframe Tutorial")
+	end, "PotatoeOptimizer Tutorial")
 	frame:Show()
 end
 
@@ -278,7 +278,7 @@ end
 -- Guided In-Settings Tutorial — See Notes.md: onboarding-tour-overview
 -------------------------------------------------------------------------------
 
-local ONBOARDING_TOUR_SYSTEM = "HyperframeOnboardingTour"
+local ONBOARDING_TOUR_SYSTEM = "PotatoeOptimizerOnboardingTour"
 
 -- See Notes.md: onboarding-tour-stage-lifetime
 local currentStage = nil
@@ -369,13 +369,13 @@ local function HookTipDismissal(stageId, onCloseDismiss)
 	pcall(function()
 		for activeFrame in HelpTip.framePool:EnumerateActive() do
 			if activeFrame.HookScript then
-				activeFrame.hfOnboardingDismissStage = stageId
-				activeFrame.hfOnboardingDismissFn = onCloseDismiss
-				if not activeFrame.hfOnboardingHideHooked then
-					activeFrame.hfOnboardingHideHooked = true
+				activeFrame.poptOnboardingDismissStage = stageId
+				activeFrame.poptOnboardingDismissFn = onCloseDismiss
+				if not activeFrame.poptOnboardingHideHooked then
+					activeFrame.poptOnboardingHideHooked = true
 					activeFrame:HookScript("OnHide", function()
-						if currentStage ~= activeFrame.hfOnboardingDismissStage then return end
-						local fn = activeFrame.hfOnboardingDismissFn
+						if currentStage ~= activeFrame.poptOnboardingDismissStage then return end
+						local fn = activeFrame.poptOnboardingDismissFn
 						if fn then fn() end
 					end)
 				end
@@ -400,12 +400,12 @@ local function TryPointTourArrow(findFrameFn, text, stageId, onAdvance, onCloseD
 
 		-- See Notes.md: onboarding-advance-hook-rehook
 		if onAdvance then
-			anchor.hfOnboardingAdvanceStage = stageId
-			anchor.hfOnboardingAdvanceFn = onAdvance
+			anchor.poptOnboardingAdvanceStage = stageId
+			anchor.poptOnboardingAdvanceFn = onAdvance
 			anchor:HookScript("OnClick", function()
-				if currentStage ~= anchor.hfOnboardingAdvanceStage then return end
+				if currentStage ~= anchor.poptOnboardingAdvanceStage then return end
 				HideTourHelpTips()
-				local fn = anchor.hfOnboardingAdvanceFn
+				local fn = anchor.poptOnboardingAdvanceFn
 				if fn then fn() end
 			end)
 		end
@@ -475,7 +475,7 @@ function UI:OnboardingQualitySettingsApplied()
 			local function AdvanceToDiscordStage()
 				if currentStage == "discord" then return end
 				currentStage = "discord"
-				-- Back to the root Hyperframe page, where the Discord button lives.
+				-- Back to the root PotatoeOptimizer page, where the Discord button lives.
 				ns:OpenSettingsCategory(ns.ParentCategory and ns.ParentCategory.ID)
 
 				TryPointTourArrow(function()

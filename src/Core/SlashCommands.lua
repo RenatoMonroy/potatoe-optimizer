@@ -4,8 +4,8 @@ local ADDON, ns = ...
 -- Slash Commands
 -------------------------------------------------------------------------------
 
-SLASH_HYPERFRAME1 = ns.SlashCommands.Command1
-SLASH_HYPERFRAME2 = ns.SlashCommands.Command2
+SLASH_POTATOEOPT1 = ns.SlashCommands.Command1
+SLASH_POTATOEOPT2 = ns.SlashCommands.Command2
 
 local presetCommands = {
 	["low"]        = 1,
@@ -27,13 +27,13 @@ local function SlashCommandsHandler(msg)
 	msg = string.lower(msg):gsub("^%s*(.-)%s*$", "%1"):gsub("%s+", " ")
 
 	if msg == "help" then
-		print("|c00ffffff/hf |c00ffff00\n- Opens the Hyperframe settings menu.")
-		print("|c00ffffff/hf default |c00ffff00\n- Restores the addon's default settings. This does not revert your pre-addon settings (use the Uninstall button for that).")
-		print("|c00ffffff/hf defrag |c00ffff00\n- Manually defragments and frees up suballocated GPU resources to optimize performance.")
-		print("|c00ffffff/hf debug |c00ffff00\n- Toggles verbose diagnostic chat output. Resets to off at every login/reload.")
-		print("|c00ffffff/hf preset_name |c00ffff00\n- Temporarily applies the specified graphics preset (low, fair, good, high, very high, ultra, ultra high, uber, city performance, city quality, custom 1, custom 2).")
+		print("|c00ffffff/popt |c00ffff00\n- Opens the PotatoeOptimizer settings menu.")
+		print("|c00ffffff/popt default |c00ffff00\n- Restores the addon's default settings. This does not revert your pre-addon settings (use the Uninstall button for that).")
+		print("|c00ffffff/popt defrag |c00ffff00\n- Manually defragments and frees up suballocated GPU resources to optimize performance.")
+		print("|c00ffffff/popt debug |c00ffff00\n- Toggles verbose diagnostic chat output. Resets to off at every login/reload.")
+		print("|c00ffffff/popt preset_name |c00ffff00\n- Temporarily applies the specified graphics preset (low, fair, good, high, very high, ultra, ultra high, uber, city performance, city quality, custom 1, custom 2).")
 		if not ns.isNotRetail then
-			print("|c00ffffff/hf sbuf |c00ffff00\n- Enables single buffering and restarts the graphics engine. Must be re-run at each login.")
+			print("|c00ffffff/popt sbuf |c00ffff00\n- Enables single buffering and restarts the graphics engine. Must be re-run at each login.")
 		end
 
 	elseif presetCommands[msg] then
@@ -42,7 +42,7 @@ local function SlashCommandsHandler(msg)
 		ns.Content:UpdateViewDistance()
 
 	elseif msg == "defaults" or msg == "default" then
-		StaticPopup_Show("HYPERFRAME_DEFAULTS_CONFIRM")
+		StaticPopup_Show("POTATOEOPT_DEFAULTS_CONFIRM")
 
 	elseif msg == "defrag" then
 		ns:RunGpuDefragMeasure(3)
@@ -59,4 +59,4 @@ local function SlashCommandsHandler(msg)
 	end
 end
 
-SlashCmdList["HYPERFRAME"] = SlashCommandsHandler
+SlashCmdList["POTATOEOPT"] = SlashCommandsHandler
