@@ -1,7 +1,39 @@
 ## Interface: 16001
 ## Title: PotatoeOptimizer
-## Notes: Desactiva las caracteristicas graficas mas costosas de Wow Forever
-## Author: The Gatherer
-## Version: 1.0
+## SavedVariables: HF_SETTINGS, HF_BACKUP
+## IconTexture: Interface\Icons\INV_Misc_Food_07
+## Notes: Ajusta dinamicamente la configuracion grafica segun el tipo de contenido para optimizar los FPS, la tasa de fotogramas, el rendimiento y la calidad visual. Incluye ajustes preestablecidos para mazmorras, incursiones, arenas y mas, con opciones personalizables para la distancia de vision, el nivel de detalle (LOD) y los efectos de particulas.
+## OptionalDeps: InterfacePanelLib
+## Author: Renato Monroy
+## Version: 2.0
 
-core.lua
+Libs\InterfacePanelLib-1.0.lua
+
+Core\Namespace.lua
+Core\Constants.lua
+Core\Util.lua
+
+Data\Checkboxes.lua
+Data\Dropdowns.lua
+Data\Sliders.lua
+Data\Presets.lua
+Data\AdaptivePerformance.lua
+
+Logic\CVars.lua
+Logic\Registry.lua
+Logic\Backup.lua
+Logic\Apply.lua
+Logic\ContentDetection.lua
+Logic\Responsiveness.lua
+Logic\AdaptivePerformance.lua
+
+UI\Widgets.lua
+UI\Onboarding.lua
+UI\CopyText.lua
+UI\PresetInfo.lua
+UI\Panels.lua
+UI\BlizzardOverrides.lua
+UI\ConsoleListener.lua
+
+Core\SlashCommands.lua
+Logic\Events.lua
