@@ -1,44 +1,42 @@
 # PotatoeOptimizer
 
-PotatoeOptimizer is a World of Warcraft addon that dynamically applies graphics and interface settings for different types of content, including arenas, battlegrounds, delves, dungeons, raids, cities, and the open world.
+PotatoeOptimizer es un addon para World of Warcraft que aplica de forma dinamica ajustes graficos y de interfaz segun el tipo de contenido, incluyendo arenas, campos de batalla, expediciones, mazmorras, bandas, ciudades y mundo abierto.
 
-## Features
+## Funciones
 
-- Presets for performance, balanced visuals, city, and custom configurations
-- Automatic content detection and CVar switching
-- Adaptive performance adjustments on retail
-- Automatic spell queue, render-scale, view-distance, and loading-screen optimizations
-- Saved settings backup and uninstall restoration
-- Combat-safe CVar writes and external CVar change handling
-- Settings panel, onboarding, diagnostic tools, and preset information
-- Optimization profiles and slash-command controls
+- Ajustes predefinidos para rendimiento, equilibrio visual, ciudades y configuraciones personalizadas
+- Deteccion automatica del contenido y cambio de variables de consola
+- Ajustes adaptativos de rendimiento en la version retail
+- Optimizaciones automaticas de cola de hechizos, escala de renderizado, distancia de vision y pantallas de carga
+- Copia de seguridad de ajustes y restauracion al desinstalar
+- Escritura segura de variables durante combate y gestion de cambios externos
+- Panel de ajustes, tutorial inicial, herramientas de diagnostico e informacion de ajustes
+- Perfiles de optimizacion y controles mediante comandos
 
-## Commands
+## Comandos
 
-- `/popt` — open the settings menu
-- `/poptimizer` — alternative settings command
-- `/popt help` — list available commands
-- `/popt <preset>` — temporarily apply a preset such as `low`, `high`, `uber`, `city quality`, or `custom 1`
-- `/popt defrag` — run GPU memory defragmentation
-- `/popt debug` — toggle diagnostic chat output
-- `/popt defaults` — restore addon defaults
+- `/popt` — abre el menu de ajustes
+- `/poptimizer` — comando alternativo para abrir el menu
+- `/popt help` — muestra los comandos disponibles
+- `/popt <preset>` — aplica temporalmente un ajuste como `low`, `high`, `uber`, `city quality` o `custom 1`
+- `/popt defrag` — ejecuta la desfragmentacion de memoria de GPU
+- `/popt debug` — activa o desactiva el chat de diagnostico
+- `/popt defaults` — restaura los ajustes predeterminados del addon
 
-## Development
+## Desarrollo
 
-This addon uses `InterfacePanelLib` for its Blizzard settings-panel integration. The library is included at `src/Libs/InterfacePanelLib-1.0.lua` and declared as an optional dependency in `src/PotatoeOptimizer.toc`.
+Este addon utiliza `InterfacePanelLib` para integrarse con el panel de ajustes de Blizzard. La biblioteca esta incluida en `src/Libs/InterfacePanelLib-1.0.lua` y se declara como dependencia opcional en `src/PotatoeOptimizer.toc`.
 
-The source is organized as follows:
+El codigo fuente esta organizado de la siguiente manera:
 
-- `src/Core/` — namespace, constants, utilities, and slash commands
-- `src/Data/` — presets, CVar definitions, content types, and profile data
-- `src/Logic/` — CVar application, backup, event handling, adaptive performance, and content detection
-- `src/UI/` — settings panels, widgets, onboarding, dialogs, and Blizzard UI overrides
-- `src/Libs/` — bundled library dependencies
+- `src/Core/` — espacio de nombres, constantes, utilidades y comandos
+- `src/Data/` — ajustes predefinidos, variables, tipos de contenido y perfiles
+- `src/Logic/` — aplicacion de variables, copias de seguridad, eventos, rendimiento adaptativo y deteccion de contenido
+- `src/UI/` — panel de ajustes, componentes, tutorial, ventanas y modificaciones de la interfaz de Blizzard
+- `src/Libs/` — bibliotecas incluidas
 
-To run it locally, copy the contents of `src/` into a folder named `PotatoeOptimizer` in your World of Warcraft `_retail_/Interface/AddOns` directory, or under the corresponding Classic client directory. Keep the `.toc` file and folder structure at the root of the addon folder.
+Para ejecutarlo localmente, copia el contenido de `src/` dentro de una carpeta llamada `PotatoeOptimizer` en `_retail_/Interface/AddOns` de World of Warcraft, o en el directorio correspondiente a la version Classic. Mantener el archivo `.toc` y la estructura de carpetas en la raiz de la carpeta del addon.
 
-The release workflow packages the contents of `src/` as `PotatoeOptimizer.zip` when a `v*` tag is pushed.
+El flujo de publicaciones genera `PotatoeOptimizer.zip` con el contenido de `src/` al subir una etiqueta `v*`.
 
-The Spanish usage guide is available in [`docs/index.html`](docs/index.html).
-
-PotatoeOptimizer is licensed under the MIT License and is a fork of the Hyperframe addon.
+PotatoeOptimizer se distribuye bajo la licencia MIT y es un fork del addon Hyperframe
