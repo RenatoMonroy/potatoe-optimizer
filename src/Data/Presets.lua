@@ -808,6 +808,7 @@ ns.Data.performanceCVars = MergeSettings(ns.Data.sharedCVars, {
 	graphicsSSAO = 0,
 	graphicsSunshafts = 0,
 	graphicsTextureResolution = 1,
+	shadowMode = 0,
 	textureFilteringMode = 1,
 	vrsValar = 2,
 })
