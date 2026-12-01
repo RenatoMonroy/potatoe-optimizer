@@ -35,7 +35,7 @@ El codigo fuente esta organizado de la siguiente manera:
 - `src/UI/` — panel de ajustes, componentes, tutorial, ventanas y modificaciones de la interfaz de Blizzard
 - `src/Libs/` — bibliotecas incluidas
 
-Para ejecutarlo localmente, copia el contenido de `src/` dentro de una carpeta llamada `PotatoeOptimizer` en `_retail_/Interface/AddOns` de World of Warcraft, o en el directorio correspondiente a la version Classic. Mantener el archivo `.toc` y la estructura de carpetas en la raiz de la carpeta del addon.
+Para ejecutarlo localmente, copia el contenido de `src/` dentro de una carpeta llamada `PotatoeOptimizer` en `_forever_/Interface/AddOns` de World of Warcraft, o en el directorio correspondiente a la version Classic. Mantener el archivo `.toc` y la estructura de carpetas en la raiz de la carpeta del addon.
 
 El flujo de publicaciones genera `PotatoeOptimizer.zip` con el contenido de `src/` al subir una etiqueta `v*`.
 
